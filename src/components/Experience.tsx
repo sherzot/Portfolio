@@ -23,7 +23,7 @@ export function Experience() {
           {experienceData.map((experience, index) => (
             <li
               key={`${experience.company.en}-${experience.period.en}`}
-              className="grid gap-6 border-b border-[var(--line)] py-10 md:grid-cols-12 md:gap-8 lg:py-12"
+              className="interactive-row grid gap-6 border-b border-[var(--line)] px-3 py-10 md:grid-cols-12 md:gap-8 lg:py-12"
             >
               <div className="md:col-span-3">
                 <p className="eyebrow">0{index + 1}</p>

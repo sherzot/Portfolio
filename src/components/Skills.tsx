@@ -32,7 +32,7 @@ export function Skills() {
                 {group.items.map((skill) => (
                   <div
                     key={skill.name}
-                    className="grid gap-2 border-b border-[var(--line)] py-4 sm:grid-cols-[minmax(9rem,0.8fr)_1.2fr] sm:items-baseline"
+                    className="interactive-row grid gap-2 border-b border-[var(--line)] px-3 py-4 sm:grid-cols-[minmax(9rem,0.8fr)_1.2fr] sm:items-baseline"
                   >
                     <dt className="text-sm font-semibold text-[var(--ink)]">{skill.name}</dt>
                     <dd className="text-xs leading-5 text-[var(--muted)]">{skill.tags.join(" · ")}</dd>

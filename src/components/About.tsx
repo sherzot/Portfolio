@@ -46,29 +46,29 @@ export function About() {
   const content = aboutContent[lang];
 
   return (
-    <section id="about" className="section-space border-y border-[var(--line)] bg-[var(--ink)] text-[var(--canvas)]">
+    <section id="about" className="section-space border-y border-[var(--line)] bg-[var(--surface)]">
       <div className="page-shell">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <p className="section-kicker !text-[var(--accent-inverse)]">{t.about.kicker}</p>
-            <h2 className="section-title !text-[var(--canvas)]">
+            <p className="section-kicker">{t.about.kicker}</p>
+            <h2 className="section-title">
               {t.about.title}
             </h2>
-            <p className="mt-8 max-w-2xl text-base leading-8 text-[var(--inverse-text-soft)] sm:text-lg">
+            <p className="mt-8 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg">
               {content.body}
             </p>
           </div>
 
           <div className="flex flex-col justify-end lg:col-span-5">
-            <div className="border-t border-[var(--inverse-line)] pt-6">
-              <p className="eyebrow !text-[var(--inverse-text-faint)]">{t.about.vision_title}</p>
-              <p className="mt-4 text-sm leading-7 text-[var(--inverse-text-soft)]">{content.vision}</p>
+            <div className="glass-panel rounded-3xl p-6">
+              <p className="eyebrow">{t.about.vision_title}</p>
+              <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{content.vision}</p>
             </div>
-            <div className="mt-8 border-t border-[var(--inverse-line)] pt-6">
-              <p className="eyebrow !text-[var(--inverse-text-faint)]">{t.about.learning_title}</p>
+            <div className="glass-panel mt-4 rounded-3xl p-6">
+              <p className="eyebrow">{t.about.learning_title}</p>
               <ul className="mt-4 space-y-3">
                 {content.learning.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm text-[var(--inverse-text-soft)]">
+                  <li key={item} className="flex items-center gap-3 text-sm text-[var(--muted)]">
                     <span className="h-px w-5 bg-[var(--accent-inverse)]" />
                     {item}
                   </li>
@@ -78,11 +78,11 @@ export function About() {
           </div>
         </div>
 
-        <dl className="mt-16 grid border-t border-[var(--inverse-line)] sm:grid-cols-3 lg:mt-24">
+        <dl className="mt-16 grid border-t border-[var(--line)] sm:grid-cols-3 lg:mt-24">
           {content.facts.map((fact) => (
-            <div key={fact.label} className="border-b border-[var(--inverse-line)] py-7 sm:border-b-0 sm:border-r sm:px-7 sm:first:pl-0 sm:last:border-r-0">
-              <dt className="text-4xl font-semibold tracking-[-0.04em] text-[var(--canvas)]">{fact.value}</dt>
-              <dd className="mt-2 text-xs uppercase leading-5 tracking-[0.12em] text-[var(--inverse-text-faint)]">
+            <div key={fact.label} className="border-b border-[var(--line)] py-7 sm:border-b-0 sm:border-r sm:px-7 sm:first:pl-0 sm:last:border-r-0">
+              <dt className="hero-word-gradient text-4xl font-semibold tracking-[-0.04em]">{fact.value}</dt>
+              <dd className="mt-2 text-xs uppercase leading-5 tracking-[0.12em] text-[var(--faint)]">
                 {fact.label}
               </dd>
             </div>

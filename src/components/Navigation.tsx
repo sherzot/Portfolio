@@ -34,13 +34,9 @@ export function Navigation() {
   return (
     <nav
       aria-label={t.nav.primary}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "border-b border-[var(--line)] bg-[var(--canvas-glass)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5"
     >
-      <div className="page-shell flex h-[68px] items-center justify-between">
+      <div className={`mx-auto flex h-[58px] w-full max-w-[1180px] items-center justify-between rounded-[20px] border px-4 transition-all duration-300 sm:px-6 ${isScrolled ? "border-[var(--line)] bg-[color:var(--canvas-glass)] shadow-[0_18px_55px_rgba(0,0,0,.22)] backdrop-blur-2xl" : "border-[var(--line)] bg-white/[0.025] backdrop-blur-md"}`}>
         <a
           href="#hero"
           className="group inline-flex items-center gap-2.5"
@@ -114,7 +110,7 @@ export function Navigation() {
       </div>
 
       {isOpen && (
-        <div id="mobile-navigation" className="border-t border-[var(--line)] bg-[var(--canvas)] px-5 pb-6 pt-3 lg:hidden">
+        <div id="mobile-navigation" className="mx-auto mt-2 max-w-[1180px] rounded-[20px] border border-[var(--line)] bg-[var(--surface)] px-5 pb-6 pt-3 shadow-2xl lg:hidden">
           <div className="mx-auto max-w-[1280px]">
             {navLinks.map((link, index) => (
               <a

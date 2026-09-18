@@ -37,7 +37,7 @@ function CaseStudyVisual({ projectId, lang }: { projectId: string; lang: Lang })
   const caseLabel = isPlatform ? "skills center" : projectId.replaceAll("-", " ");
 
   return (
-    <div className="group/visual relative aspect-[4/3] overflow-hidden bg-[var(--ink)] text-[var(--canvas)]">
+    <div className="project-visual group/visual relative aspect-[4/3] overflow-hidden bg-[#0a1025] text-white">
       <div
         className="absolute inset-0 opacity-[0.16]"
         style={{
@@ -220,7 +220,7 @@ export function Projects() {
                 return (
                   <article
                     key={project.id}
-                    className={`group border-b border-[var(--line)] py-7 ${
+                    className={`interactive-row group border-b border-[var(--line)] px-3 py-7 ${
                       isFlagship ? "border-t-2 border-t-[var(--ink)] py-8" : ""
                     }`}
                   >
