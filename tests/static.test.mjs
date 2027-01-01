@@ -19,3 +19,18 @@ test("published HTML is hydration-free with progressive enhancement and intact m
   }
   assert.ok(readFileSync("out/portfolio-interactions.js").length<=3000);
 });
+
+test("career timeline exposes three roles and exactly one localized current status", () => {
+  const labels = { ja: "現職", en: "Current role", uz: "Hozirgi ish" };
+  for (const path of ["", ...locales]) {
+    const text = html(path);
+    const timeline = text.match(/<ol class="timeline"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+    assert.ok(timeline, path);
+    assert.equal((timeline.match(/class="timeline-row"/g) || []).length, 3);
+    assert.equal((timeline.match(/data-current="true"/g) || []).length, 1);
+    assert.equal((timeline.match(/data-current="false"/g) || []).length, 2);
+    assert.equal((timeline.match(/class="timeline-marker" aria-hidden="true"/g) || []).length, 3);
+    assert.ok(timeline.includes('class="timeline-status">' + labels[path || "ja"] + '</span>'));
+    assert.match(timeline, /data-current="true"[\s\S]*Trabox Co\., Ltd\./);
+  }
+});
