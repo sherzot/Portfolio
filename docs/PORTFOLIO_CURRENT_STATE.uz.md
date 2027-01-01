@@ -1,3 +1,5 @@
+> **Tarixiy snapshot (V1).** Quyidagi 2026-yilgi yozuvlar V2 public kontenti emas; eski raqamli da’volar mustaqil tasdiqlanmagan. V2 uchun README va content registry’ga qarang.
+
 # Portfolio — hozirgi holat va bajarilgan ishlar
 
 > Yangilangan sana: 2026-08-07

@@ -1,0 +1,5 @@
+import { type Project,type Lang } from "@/content/projects";
+import { strings } from "@/lib/i18n";
+import { Navigation } from "./Navigation";
+import { Footer } from "./Footer";
+export function CaseStudy({project:p,lang}:{project:Project;lang:Lang}) {const t=strings(lang);const sections=[["problem",p.problem],["role",p.role],["design",p.design],["evidence",p.evidence],["limits",p.limits]] as const;return <><a className="skip-link" href="#main">{t.skip}</a><Navigation lang={lang} slug={p.slug}/><main id="main" className="shell case-main" tabIndex={-1}><a className="inline-link" href={"/"+lang+"/#projects"}>← {t.back}</a><header className="case-header"><p className="project-status"><span className="state-dot"/>{p.status[lang]}</p><h1>{p.name}</h1><p className="case-summary">{p.summary[lang]}</p><ul className="tags">{p.stack.map(s=><li key={s}>{s}</li>)}</ul>{p.source&&<a className="button secondary" href={p.source}>{t.source} ↗</a>}</header><div className="case-sections">{sections.map(([k,v])=><section className="case-row" key={k}><h2>{t[k]}</h2><p>{v[lang]}</p></section>)}</div></main><Footer lang={lang}/></>}
