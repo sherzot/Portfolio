@@ -10,6 +10,18 @@
     });
   }
 
+  // Animate only when the current role is in view; CSS owns the finite pulse.
+  const currentRole = document.querySelector('.timeline-row[data-current="true"]');
+  if (currentRole && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        currentRole.classList.add("timeline-pulse");
+        observer.disconnect();
+      }
+    });
+    observer.observe(currentRole);
+  }
+
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
   const button = form.querySelector("button[type=submit]");

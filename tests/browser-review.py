@@ -20,6 +20,10 @@ with sync_playwright() as p:
                     page.goto(f"{BASE}/{locale}/",wait_until="networkidle")
                     assert page.locator("html").get_attribute("lang")==locale
                     assert page.locator("[data-project]").count()==6
+                    assert page.locator(".timeline-row").count()==3
+                    assert page.locator('.timeline-row[data-current="true"] .timeline-status').count()==1
+                    assert page.locator('.timeline-row[data-current="false"] .timeline-marker').count()==2
+                    assert page.locator('.timeline-row[data-current="true"] .timeline-marker').evaluate("(e)=>getComputedStyle(e,'::after').animationName")=="none"
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"horizontal overflow"
                     assert page.locator("html").evaluate("(e)=>e.classList.contains('dark')")== (theme=="dark")
                     page.keyboard.press("Tab")
@@ -41,6 +45,21 @@ with sync_playwright() as p:
                     print(locale,theme,width,"fail",str(exc),flush=True)
                     failures.append(str(exc));rows.append({"locale":locale,"theme":theme,"width":width,"status":"fail","error":str(exc)})
                 finally: page.close()
+    # Finite CSS pulse starts only when the current role comes into view.
+    for locale in ("ja","en","uz"):
+        for theme in ("light","dark"):
+            page=browser.new_page(viewport={"width":375,"height":850},color_scheme=theme,reduced_motion="no-preference")
+            page.goto(f"{BASE}/{locale}/",wait_until="domcontentloaded")
+            current=page.locator('.timeline-row[data-current="true"]')
+            current.scroll_into_view_if_needed()
+            page.locator(".timeline-pulse").wait_for()
+            assert current.locator(".timeline-marker").evaluate("(e)=>getComputedStyle(e,'::after').animationName")=="timeline-pulse"
+            assert current.locator(".timeline-marker").evaluate("(e)=>getComputedStyle(e,'::after').animationIterationCount")=="2"
+            assert page.locator('.timeline-row[data-current="false"] .timeline-marker').first.evaluate("(e)=>getComputedStyle(e,'::after').animationName")=="none"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("#experience").screenshot(path=str(artifacts/f"timeline-{locale}-{theme}-375.png"))
+            print("timeline pulse",locale,theme,"pass",flush=True)
+            page.close()
     # Test form without any real submission, intercepting both response paths.
     page=browser.new_page(color_scheme="light")
     page.goto(BASE+"/en/",wait_until="networkidle")
@@ -67,6 +86,8 @@ with sync_playwright() as p:
         page.goto(f"{BASE}/{locale}/",wait_until="domcontentloaded")
         assert page.locator("html").get_attribute("lang")==locale
         assert page.locator("[data-project]").count()==6
+        assert page.locator(".timeline-row").count()==3
+        assert page.locator('.timeline-row[data-current="true"] .timeline-status').count()==1
         page.close()
     nojs.close()
     axe=Path(os.environ.get("AXE_SCRIPT","../review-tools/node_modules/axe-core/axe.min.js"))
