@@ -4,13 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "build": "next build && node scripts/static-locales.mjs",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint src --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
-    "next": "15.1.0",
+    "next": "15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -20,9 +22,17 @@
     "@types/react-dom": "^19",
     "autoprefixer": "^10.5.0",
     "eslint": "^9",
-    "eslint-config-next": "15.1.0",
+    "eslint-config-next": "15.5.31",
     "postcss": "^8",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    },
+    "minimatch@3": {
+      "brace-expansion": "1.1.22"
+    }
   }
 }
